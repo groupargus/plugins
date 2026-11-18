@@ -1,6 +1,6 @@
 # SUNNNY plugins
 
-Connects your AI assistant to your SUNNNY data (CRM, support, and call records) and adds a skill that writes an executive overview of any customer.
+Connects your AI assistant to your SUNNNY data (CRM, support, and call records) and adds skills that write an executive overview of any customer and point at the customers worth a look.
 
 ## Install in Claude
 
@@ -16,6 +16,8 @@ Find SUNNNY in ChatGPT's plugin directory and add it. When ChatGPT asks you to c
 ## Usage
 
 You can ask for an overview of any customer organization with the /overview skill. For example: /overview LVMH.
+
+Type /insights to scan every active company for the few worth a look, each with the records behind it.
 
 You can also ask questions about your data, such as "What is the most recently closed deal?". If the data isn't in your account, the agent says so.
 
