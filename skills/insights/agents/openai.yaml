@@ -1,0 +1,10 @@
+interface:
+  display_name: "Insights"
+  short_description: "What to look into across customers"
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "sunnny"
+      description: "SUNNNY CRM, support, and call data"
+      transport: "streamable_http"
+      url: "https://api.sunnny.com/mcp"

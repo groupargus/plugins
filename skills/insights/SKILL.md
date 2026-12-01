@@ -1,15 +1,14 @@
 ---
 name: insights
 description: Scans every company in a Family active in the last 12 months with five fixed checks and points at the companies worth a look, each with the records behind it. Use when asked what to look into across customers, which accounts need attention, or whether anything is worth investigating.
-allowed-tools: mcp__plugin_sunnny_sunnny__get_summary mcp__plugin_sunnny_sunnny__list_organizations mcp__plugin_sunnny_sunnny__get_organization_summary mcp__plugin_sunnny_sunnny__list_organization_records
 ---
 
-# Sunnny Insights
+# SUNNNY Insights
 
 ## Steps
 
 1. **Text after the command.** None: run. A company name such as Adobe: reply only "For one company, run `/overview Adobe`. `/insights` on its own scans the whole portfolio." and call nothing. If unsure, it's other text. Other text: run, and after the opening sentence say `/insights` doesn't filter by Owner or date yet, so this covers the whole portfolio.
-2. **Connector.** Call tools by bare name. With several Sunnny MCP servers (not data sources), use the one named or ask which first, then use only that one.
+2. **Connector.** Call tools by bare name. With several SUNNNY MCP servers (not data sources), use the one named or ask which first, then use only that one.
 3. **Connection.** Call `get_summary`. If it fails, say to reconnect. If empty, offer to help connect a system. Then stop.
 4. **Today** is the run's date. Every window counts from it.
 5. **Read.** Page `list_organizations` with `has_activity_since` today minus 12 months and `limit` 100. M is page 1's `filtered_count`. Per company: `get_organization_summary`, then nonzero `opportunities` and `tickets`. `meetings` only for a company in a multi-company Family with no opportunities or recent ticket. `custom-types` and a contract type's records only for a Check 2 candidate with no opportunity. `amount` is in minor units. Read whole Families in list order from page 1, never skipping or picking any, with no call budget of your own, until you can't go on.
