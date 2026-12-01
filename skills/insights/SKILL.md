@@ -26,7 +26,7 @@ description: Scans every company in a Family active in the last 12 months with f
 
 1. **Deal closing soon, open high-priority tickets.** An open deal closing within 60 days, at a company that itself has unresolved tickets at the highest priority. Lead: largest deal.
 2. **Went quiet recently.** `last_activity_date` 3 to 12 months ago, with an opportunity or contract record. Lead: largest won total, 0 for none.
-3. **Failure to launch.** A deal won 30 days to 12 months ago whose close date equals the company's `last_activity_date`. Lead: largest such deal.
+3. **Failure to launch.** A deal won 30 days to 12 months ago whose close date equals the company's `last_activity_date`. The Fact says the two dates match, not that nothing followed. Lead: largest such deal.
 4. **Buying signal, no opportunity added.** A ticket matching buy-more terms, opened over 60 days ago, with no opportunity created in its Family from its opened date to 60 days after. Lead: longest wait to the Family's next opportunity or to today, one per company.
 5. **Families with potential whitespace.** In a Family of more than one company, a company with a `source` entry, no opportunities, and its own ticket or meeting in 12 months, while a sibling has a won deal. Lead: largest sibling win.
 
