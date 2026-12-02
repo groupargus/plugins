@@ -1,6 +1,6 @@
 interface:
   display_name: "SUNNNY"
-  short_description: "List skills and check the connection"
+  short_description: "List skills, check the connection, and connect a first system"
 dependencies:
   tools:
     - type: "mcp"
