@@ -8,12 +8,12 @@ On a company plan of Claude or ChatGPT, your workspace admin may need to add or 
 
 ## Install in Claude
 
-Works on Claude web and desktop app.
+Works in Claude Desktop and on claude.ai.
 
 1. In Claude, open Customize › Connectors.
 2. Click Add, then Add custom connector.
 3. Name it *SUNNNY* MCP, then set the remote MCP server URL to https://api.sunnny.com/mcp.
-4. Keep sign in now selected. Under OAuth client, choose use your own OAuth client, leave the secret blank, and enter mcp-client.
+4. Keep sign in now selected. Under OAuth client, choose use your own OAuth client and enter mcp-client. Leave the secret blank.
 5. Click add, then Connect, and complete *SUNNNY* sign-in.
 6. Download the *SUNNNY* plugin (sunnny-claude-plugin.zip).
 7. Open Customize › Plugins, click Add, then Upload plugin, and choose the file you downloaded.
@@ -21,10 +21,10 @@ Works on Claude web and desktop app.
 
 ## Install in ChatGPT
 
-Works on ChatGPT web and desktop app.
+Works in ChatGPT Desktop and on chatgpt.com.
 
 1. In ChatGPT, open Plugins, then click the Add button, and Add custom MCP server.
-2. Name it *SUNNNY* MCP, add a short description, then set the Connection URL to https://api.sunnny.com/mcp.
+2. Name it *SUNNNY* MCP, then set the Connection URL to https://api.sunnny.com/mcp.
 3. Expand Advanced OAuth settings and set the OAuth Client ID to mcp-client.
 4. Check I understand and want to continue, then click Create as a plugin and complete *SUNNNY* sign-in.
 5. Download the *SUNNNY* plugin (sunnny-chatgpt-plugin.zip).
@@ -46,6 +46,6 @@ You can also ask questions about your data, such as "What is the most recently c
 
 The *SUNNNY* MCP connector connects to the *SUNNNY* MCP server at https://api.sunnny.com/mcp. The plugin holds only the AI assistant skills.
 
-To answer a question, your assistant sends read-only queries to that server and gets back records from your *SUNNNY* account, such as companies, contacts, deals, meetings, calls, and support tickets. It can't create, change, or delete records.
+To answer a question, your assistant queries that server and gets back records from your *SUNNNY* account, such as companies, contacts, deals, meetings, calls, and support tickets. It can't create, change, or delete those records. It can start a report run, which loads the latest data from your connectors. If you're a *SUNNNY* admin, it can also set up a Zendesk connector, which you approve in Zendesk.
 
 You sign in through *SUNNNY’s* OAuth page at auth.sunnny.com, so your assistant never sees your password. The plugin stores no data itself and sends data to no other service.
