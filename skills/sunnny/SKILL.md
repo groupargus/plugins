@@ -7,9 +7,10 @@ description: Lists the SUNNNY skills and checks the SUNNNY connection. Use when 
 
 Show the user which SUNNNY skills they can run here, once you know SUNNNY answers.
 
-1. **Check the connection.** Call `get_summary` once.
+1. **Check the connection.** Call `list_connectors` once.
    - The call fails or asks for sign-in: tell the user SUNNNY isn't connected and to reconnect it and sign in again. Stop here.
-   - It returns an empty object: no systems are connected to SUNNNY yet. Say so, and offer to walk them through connecting one. Then continue to step 2.
+   - It lists no connectors: no systems are connected to SUNNNY yet. Say so, and offer to walk them through connecting one. Then continue to step 2.
+   - Otherwise call `get_summary` once. If it fails, returns an empty object, or every count in it is 0, say SUNNNY is connected but the data hasn't loaded yet, which happens on the next run. Then continue to step 2.
    - Anything else: say in one line that SUNNNY is connected.
 2. **List the skills.** Show every row of the table below, with its command and what it gives the user, worded as written.
 
