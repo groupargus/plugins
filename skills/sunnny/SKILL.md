@@ -12,7 +12,7 @@ Show the user which SUNNNY skills they can run here, once you know SUNNNY answer
    - It lists no connectors: no systems are connected to SUNNNY yet. Say so, and offer to walk them through connecting one. Then continue to step 2.
    - Otherwise call `get_summary` once. If it fails, returns an empty object, or every count in it is 0, say SUNNNY is connected but the data hasn't loaded yet, which happens on the next run. Then continue to step 2.
    - Anything else: say in one line that SUNNNY is connected.
-2. **List the skills.** Show every row of the table below, with its command and what it gives the user, worded as written.
+2. **List the skills.** Show every row of the table below, with its command and what it gives the user, worded as written, and write nothing after it. The commands use Claude's syntax. In ChatGPT, write `/overview` as `@sunnny overview` and `/insights` as `@sunnny insights`.
 
 | Skill | Run it with | What it gives you |
 |---|---|---|
