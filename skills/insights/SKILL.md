@@ -9,7 +9,7 @@ description: Scans every company in a Family active in the last 12 months with f
 
 1. **Text after the command.** None: run. A company name such as Adobe: reply only "For one company, run `/overview Adobe`. `/insights` on its own scans the whole portfolio." and call nothing. If unsure, it's other text. Other text: run, and after the opening sentence say `/insights` doesn't filter by Owner or date yet, so this covers the whole portfolio.
 2. **Connector.** Call tools by bare name. With several SUNNNY MCP servers (not data sources), use the one named or ask which first, then use only that one. It needs `list_types` and `list_records`, so search for them first where tools load on demand. If either is missing, say `/insights` needs a newer SUNNNY server, and stop.
-3. **Connection.** Call `list_types`. If it fails, say to reconnect. If every `record_count` is 0, offer to help connect a system. Then stop.
+3. **Connection.** Call `list_types`. If every `record_count` is 0, offer to help connect a system. If it fails, call `list_connectors`: if that fails too, say to reconnect, if it lists no connectors, offer to help connect a system, and otherwise say the data hasn't loaded yet, which happens on the next run. Then stop.
 4. **Today** is the run's date. Every window counts from it.
 5. **Read.** Page `list_organizations` with `has_activity_since` today minus 12 months and `limit` 50. M is page 1's `filtered_count`. A top-level company and its `child_organizations` are one Family. Then page `list_records` with `limit` 200 and `offset` until `has_more` is false, in this order:
    - Every `opportunity`: name, stage, amount, close date, created date.
