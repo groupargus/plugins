@@ -23,24 +23,29 @@ If the user asked how to connect a system, go straight to "Connect the first sys
 
 ## Connect the first system
 
-The goal is a first report on their own data, fast. To start, load only the files `get_connector_requirements` marks required. Everything else can come later. Give one step at a time and wait for the user to confirm before the next.
+The goal is a first report on their own data, fast. To start, load only the required files. Everything else can come later. The connector pages in SUNNNY are the source of truth for setup, and the steps below follow them. Give one step at a time and wait for the user to confirm before the next.
 
-1. Ask whether they're an admin in Salesforce or Zendesk, or a Super Admin in HubSpot.
+1. Ask whether they're an admin in Salesforce, HubSpot, or Zendesk.
 2. Pick one system to start with:
-   - Admin in one: start there. Admin in more than one: let them pick. Use the `api` connector when `get_connector_requirements` returns one, since there's nothing to export, but offer file upload if they prefer it.
-   - Admin in none: ask whether they have export permission in Salesforce (Weekly Data Export) or HubSpot (Export under CRM Tools), and start with whichever they do. A Zendesk agent can also connect Zendesk, with partial data (see step 3).
+   - Admin in one: start there. Admin in more than one: let them pick. Salesforce and Zendesk connect by API, which is quickest since there's nothing to export, but offer Salesforce file upload if they prefer it. HubSpot is file upload only.
+   - Admin in none: check whether they have the permissions listed for Salesforce or HubSpot in step 3, and start with whichever they do. Zendesk needs an admin, so leave it out.
    - Neither: follow "No admin or export permission" below.
-3. Call `get_connector_requirements` for that system. Before they export anything, check they have what it needs. If the requirements include a "Before you start" section, follow that instead of this table.
+3. Before they export or install anything, check the "Before you start" requirements from that connector's page in SUNNNY:
 
-   | System | They need |
+   | Connector | Before you start |
    |---|---|
-   | Salesforce | Weekly Data Export permission. The Organization ID is under Setup > Company Information, which needs View Setup and Configuration, or their admin can tell them the ID. |
-   | HubSpot | Export permission (CRM > Tools > Export in their user permissions). The Users file is required and its export needs Super Admin, so a non-admin asks a Super Admin to export it for them. |
-   | Zendesk | An admin gets full data. An agent can approve too, but SUNNNY then sees only what that agent can see. |
-4. Take them through the rest of its steps. For Salesforce file upload, have them start the Data Export first, since Salesforce emails it when it's ready and they can do the other steps meanwhile. For any export, explain how to produce it from your own knowledge or a web search.
+   | Salesforce by API | A Salesforce admin, or the Download AppExchange Packages and View all External Client Apps permissions, to install the SUNNNY app. Not an admin: ask the admin to enable those permissions in their profile or a permission set, or to install the SUNNNY app for them. |
+   | Salesforce by file upload | A Salesforce admin, or the Weekly Data Export permission. Not an admin: ask the admin to turn that permission on in their profile or a permission set, or to run the export for them. |
+   | HubSpot | Permission to export. Quick check: open CRM > Contacts. If the Export button in the bottom right works, they're good to go. Greyed out: ask the admin to go to Settings > Users & Teams, click Edit permissions next to their name, and turn on Export under CRM > CRM Tools. |
+   | Zendesk | Sign in to Zendesk as an admin. No admin access: ask the admin to do the sign-in step with them. |
+4. Take them through the steps on that connector's page, which is the `webapp_url` from `get_connector_requirements`. If a button or menu is missing or greyed out, have them ask their admin to do that step.
+   - Salesforce by API: on the OAuth API tab, paste the Salesforce URL, install the SUNNNY app from the Production or Sandbox ECA link on the page, then click Connect and Allow. Salesforce enforces the signed-in user's permissions, so they can sign in as themselves, as a Salesforce Integration User, or have the admin do it.
+   - Salesforce by file upload: start the export first, since Salesforce emails it when it's ready. Setup > Data > Data Export > Export Now, Unicode (UTF-8), with Account, Contact, and User (Opportunity and Case are optional). Meanwhile, paste the Salesforce URL and the Organization ID from Setup > Company Information.
+   - HubSpot: paste the account domain and Account ID from the HubSpot URL. Export Contacts and Companies from the CRM as CSV (Customize > All properties and all associations on record), plus Deals and Tickets if they want them. Export users from Settings > Users & Teams > Actions > Export all users. HubSpot emails a download link for each export.
+   - Zendesk: enter the subdomain, then sign in as an admin and click Allow.
 5. Who finishes the setup:
-   - Zendesk: call `connect_connector` once they've confirmed the config values. It returns a link where they approve access.
-   - Anything else: you can't create the connector or upload a file through the tools. Say so plainly, and send them to the `webapp_url` from `get_connector_requirements` to finish there.
+   - Zendesk: call `connect_connector` once they've confirmed the subdomain. It returns a link where they sign in and approve access.
+   - Anything else: you can't create the connector or upload a file through the tools. Say so plainly, and send them to the connector's page to finish there.
    - If you don't have `connect_connector`, follow `connect_access_note` instead.
 6. Once they've finished, offer to start a run with `run_report`, or they can click Run Report on the connectors page. A run takes a few minutes, and the data tools show nothing until it completes. Check with `get_run_status` and tell them when it has SUCCEEDED. Then offer `/insights` or `/overview [company name]` as their first report.
 7. If something looks stuck or the run FAILED, call `list_connectors` and explain any status other than `active`.
