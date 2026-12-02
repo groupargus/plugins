@@ -5,6 +5,8 @@ description: Scans every company in a Family active in the last 12 months with f
 
 # SUNNNY Insights
 
+Commands below use Claude's syntax. In ChatGPT, write `/overview` as `@sunnny overview` and `/insights` as `@sunnny insights`.
+
 ## Steps
 
 1. **Text after the command.** None: run. A company name such as Adobe: reply only "For one company, run `/overview Adobe`. `/insights` on its own scans the whole portfolio." and call nothing. If unsure, it's other text. Other text: run, and after the opening sentence say `/insights` doesn't filter by Owner or date yet, so this covers the whole portfolio.
