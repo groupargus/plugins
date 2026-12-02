@@ -10,7 +10,7 @@
       "name": "sunnny",
       "source": "./",
       "description": "SUNNNY consolidates your customer data, cleans it, resolves identities, identifies relationships, and presents it neatly for you, your team, and your AI model.",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "category": "productivity",
       "keywords": ["sunnny", "crm", "customer-success", "mcp"]
     }
