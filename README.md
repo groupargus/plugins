@@ -1,32 +1,51 @@
 # SUNNNY plugins
 
-Connects your AI assistant to your SUNNNY data (CRM, support, and call records) and adds skills that write an executive overview of any customer and point at the customers worth a look.
+Connects your AI assistant to your SUNNNY data (CRM, support, and call records) and adds skills that write an executive overview of any customer and identify business insights across all customers.
+
+Setup has two parts: a custom connector that gives your assistant your SUNNNY data, and a plugin that adds the SUNNNY skills. You need both. Download the plugin for your assistant from the AI assistants page in SUNNNY (app.sunnny.com/settings/mcp).
+
+On a company plan of Claude or ChatGPT, your workspace admin may need to add or allow the SUNNNY MCP connector first.
 
 ## Install in Claude
 
-Works in Claude on the web, the Claude desktop app, and Cowork.
+Works on Claude web and desktop app.
 
-1. Open Customize → Plugins. On the Discover tab, find SUNNNY and choose Add.
-2. Open the plugin's Connectors tab, choose Connect, and sign in with your SUNNNY account. If Claude asks you to finish connecting a connector, choose Continue connecting.
+1. In Claude, open Customize › Connectors.
+2. Click Add, then Add custom connector.
+3. Name it SUNNNY MCP, then set the remote MCP server URL to https://api.sunnny.com/mcp.
+4. Keep sign in now selected. Under OAuth client, choose use your own OAuth client, leave the secret blank, and enter mcp-client.
+5. Click add, then Connect, and complete SUNNNY sign-in.
+6. Download the SUNNNY plugin (sunnny-claude-plugin.zip).
+7. Open Customize › Plugins, click Add, then Upload plugin, and choose the file you downloaded.
+8. Get started by prompting with /sunnny
 
 ## Install in ChatGPT
 
-Find SUNNNY in ChatGPT's plugin directory and add it. When ChatGPT asks you to connect, sign in with your SUNNNY account.
+Works on ChatGPT web and desktop app.
+
+1. In ChatGPT, open Plugins, then click the Add button, and Add custom MCP server.
+2. Name it SUNNNY MCP, add a short description, then set the Connection URL to https://api.sunnny.com/mcp.
+3. Expand Advanced OAuth settings and set the OAuth Client ID to mcp-client.
+4. Check I understand and want to continue, then click Create as a plugin and complete SUNNNY sign-in.
+5. Download the SUNNNY plugin (sunnny-chatgpt-plugin.zip).
+6. Open Plugins, click Add, then Upload plugin archive, and choose the file you downloaded.
+7. Open the SUNNNY plugin and click Install plugin.
+8. Get started by typing @SUNNNY
 
 ## Usage
 
-Type /sunnny to check that SUNNNY is connected and see the skills you can run.
+In Claude, skills start with a slash. In ChatGPT, type @SUNNNY and then the skill or your question, such as @SUNNNY insights.
 
-You can ask for an overview of any customer organization with the /overview skill. For example: /overview LVMH.
+* sunnny - Check your data connections and see what SUNNNY can do.
+* overview - A one-page summary of a company and its subsidiaries. For example: /overview LVMH.
+* insights - Five checks across every company active in the last year. Each result shows the data behind it and a question to dig further.
 
-Type /insights to scan every active company for the few worth a look, each with the records behind it.
-
-You can also ask questions about your data, such as "What is the most recently closed deal?". If the data isn't in your account, the agent says so.
+You can also ask questions about your data, such as "What is the most recently closed deal?". If the data isn't in your account, your assistant says so.
 
 ## Data
 
-The plugin connects to the SUNNNY MCP server at https://api.sunnny.com/mcp. Your ability to install plugins is dependent on your user role permissions within your Claude or ChatGPT plan.
+The SUNNNY MCP connector connects to the SUNNNY MCP server at https://api.sunnny.com/mcp. The plugin holds only the AI assistant skills.
 
-To answer a question, the agent sends read-only queries to that server and gets back records from your SUNNNY account, such as companies, contacts, deals, meetings, calls, and support tickets. The plugin can't create, change, or delete records.
+To answer a question, your assistant sends read-only queries to that server and gets back records from your SUNNNY account, such as companies, contacts, deals, meetings, calls, and support tickets. It can't create, change, or delete records.
 
-You sign in through SUNNNY’s OAuth page at auth.sunnny.com, so the plugin never sees your password. The plugin stores no data itself and sends data to no other service.
+You sign in through SUNNNY’s OAuth page at auth.sunnny.com, so your assistant never sees your password. The plugin stores no data itself and sends data to no other service.
