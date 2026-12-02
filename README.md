@@ -15,6 +15,8 @@ Find SUNNNY in ChatGPT's plugin directory and add it. When ChatGPT asks you to c
 
 ## Usage
 
+Type /sunnny to check that SUNNNY is connected and see the skills you can run.
+
 You can ask for an overview of any customer organization with the /overview skill. For example: /overview LVMH.
 
 Type /insights to scan every active company for the few worth a look, each with the records behind it.

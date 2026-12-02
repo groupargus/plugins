@@ -1,0 +1,10 @@
+interface:
+  display_name: "SUNNNY"
+  short_description: "List skills and check the connection"
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "sunnny"
+      description: "SUNNNY CRM, support, and call data"
+      transport: "streamable_http"
+      url: "https://api.sunnny.com/mcp"
