@@ -1,6 +1,6 @@
 ---
 name: overview
-description: Executive summary of one company and its subsidiaries from the SUNNNY database, delivered as a five-theme report. Use when asked for an overview of, or to summarize, brief on, or analyze, a company, customer, or account, including account reviews, QBR prep, customer health checks, or "what do we know about" a company.
+description: Executive summary of one corporate family or standalone company from the SUNNNY database, delivered as a five-theme report. Use when asked for an overview of, or to summarize, brief on, or analyze, a company, customer, or account, including account reviews, QBR prep, customer health checks, or "what do we know about" a company.
 argument-hint: [company name]
 ---
 
@@ -15,7 +15,7 @@ Every claim traces to a field in the dataset. Where the data is missing, the rep
 1. **Confirm which company.** Search for the requested name with `list_organizations`, whose `filter` matches any company in a family and returns each matching family whole, top-level company first. Count matches by the families in `organizations`, never by `filtered_count`, which counts companies. One family: proceed. Several families: list their top-level names and ask which one before running. Subsidiaries of one family don't count as separate matches — the family step handles those.
 2. **Resolve the family of companies.** The step 1 result already holds the whole family tree, from the top-level company down; call `get_organization` only when you start from an organization ID. Expand the analysis to the full corporate family. Record lists cover one company only, with no roll-up from subsidiaries, so call `get_organization_summary` for each company in the tree first and let its counts drive the rest. The summary doesn't count custom records, so also call `list_organization_records` with kind `custom-types` for every company in the tree. Skip a company whose contacts, tickets, meetings, and opportunities are all zero and that has no custom record types: if Marriott International has 3 active subsidiaries behind an empty Starwood holding node, analyze the 3 and bypass the node. For the rest, call `list_organization_records` for each kind with a nonzero count, and fetch the records of each custom type listed. Done when every subsidiary that has data is in scope.
 3. **Map the data.** Accounts and Contacts are the core entities. Meetings, calls and conversations, deals, and tickets are historical activity belonging to those companies and people, never free-standing facts. Reach a contact's own meetings, tickets, and deals with `list_contact_records`, passing the contact's `id`. For a deal's contacts, pass each one's `contact_id`, and if `contact_id` is null that person didn't match a SUNNNY contact. Custom record types hold what the standard kinds don't, such as contracts, invoices, surveys, and license usage, and each one feeds one or more themes (see Routing custom types below): kind `custom-types` lists them, and passing a type's `id` as `type_id` returns its records, with the type's fields as top-level keys next to `id` and the other keys SUNNNY adds, which start with `__`. Read the fields the records actually return rather than guessing names. Money fields (`value`, `annual_revenue`) hold an `amount` in the currency's smallest unit next to its `currency`, so divide by 100 for currencies with cents, such as USD and EUR, and check the currency before converting any other; values inside custom records are already formatted. Ticket status and priority spellings differ by source system, so compare them case-insensitively and count `new` with `open` as unresolved.
-4. **Compute portfolio baselines.** The Comparative Lens needs something to compare against: `get_summary` counts the tickets, meetings, opportunities, and contacts across the whole portfolio (use `merged_count` for contacts). For the number of families, call `list_organizations` once with `has_activity_since` set to an early date such as 2000-01-01 and `limit` 1, and read `filtered_family_count`. Neither `total_count` nor `filtered_count` works: both count companies, not families. Most families have no activity at all, so dividing by every family shrinks the average about tenfold. Divide the counts by the active families for per-family averages, such as tickets or meetings per family. The tools can't produce portfolio-wide rates or dollar figures, so compare open rates, pipeline, and booked revenue against the family's own history instead, such as this year against last. Show the math when you cite one.
+4. **Compute portfolio baselines.** The Comparative Lens needs something to compare against: `get_summary` counts the tickets, meetings, opportunities, and contacts across the whole portfolio (use `merged_count` for contacts). For the number of families, call `list_organizations` once with `has_activity_since` set to an early date such as 2000-01-01 and `limit` 1, and read `filtered_family_count`. Neither `total_count` nor `filtered_count` works: both count companies, not families. Most families have no activity at all, so dividing by every family shrinks the average about tenfold. Divide the counts by the active families for averages per corporate family or standalone company, such as tickets or meetings. The tools can't produce portfolio-wide rates or dollar figures, so compare open rates, pipeline, and booked revenue against the family's own history instead, such as this year against last. Show the math when you cite one.
 5. **Gate each theme** against its Minimum Required Inputs (see the theme table), then write it in two voices.
 6. **Write the Short Summary last**, once the themes are done, ending on The Read.
 7. **Run the pre-flight checklist** before delivering. Done when every box passes.
@@ -43,7 +43,7 @@ Exactly these five, in this order. A theme passes its gate when enough of its li
 
 | Theme | Question it answers | Minimum Required Inputs | Insights to consider |
 |---|---|---|---|
-| 1. Customer Overview | Quick overview of this customer | Account profile (industry, employees, revenue; segment if a source has it); company tree (conglomerate or independent); account type (customer, prospect, lead); plan or product, usually from a contracts, subscriptions, or licenses custom type; go-live status from a projects custom type | Recently new customer; prospect subsidiaries inside a large company tree; onboarding that never went live |
+| 1. Customer Overview | Quick overview of this customer | Account profile (industry, employees, revenue; segment if a source has it); corporate family or standalone company; account type (customer, prospect, lead); plan or product, usually from a contracts, subscriptions, or licenses custom type; go-live status from a projects custom type | Recently new customer; prospect subsidiaries inside a large corporate family; onboarding that never went live |
 | 2. Customer Value | What is this customer worth to me | Contract value and end dates, usually from a contracts or subscriptions custom type; opportunity pipeline with dollar value, stage, close dates; quotes, orders, and invoices custom types; total across parent and subsidiaries | Upcoming contract expirations; deal close dates; deals at risk from support ticket volume; downgrades or cancellations; overdue invoices |
 | 3. Customer Engagement Level | How strong and strategic is the relationship | Engagement volume (meetings, calls, conversations); NPS or relationship surveys, usually from a surveys custom type; campaign, webinar, event, or QBR custom types; contact count, seniority distribution (C-level through Director) from contact and meeting-participant titles, functional diversity from contact departments | Low or dropping engagement; who shows up in meetings, events, and deals; missing senior contacts; recurring conversation topics; overdue QBR actions |
 | 4. Customer Support | How is the support experience | Tickets with priority and status; CSAT or SLA metrics, often from a surveys custom type; community engagement, usually from a community or forum custom type | Volume and trends; recurring ticket themes; high-priority or urgent tickets; bad sentiment; unanswered community questions |
@@ -90,16 +90,16 @@ Key Insights are full, natural sentences you would say aloud in a briefing — t
 
 Link every company, deal, meeting, and ticket the report names, at its first mention in each section (the Short Summary, each theme, and each theme's Supporting Facts), as a Markdown link on its name or ticket number pointing to the record's `source.view_url`. A company has one `source` per system, so link its CRM entry (Salesforce or HubSpot). A record whose `view_url` is null stays unlinked.
 
-### Exemplar (Customer Support, made-up family)
+### Exemplar (Customer Support, made-up corporate family)
 
 The companies and numbers below are invented to show the shape. Never reuse them in a report.
 
 Key Insights:
-- Support is this family's weak spot: 11 of its 20 tickets are still open, and 20 tickets is eight times the portfolio average of 2.5 per family.
+- Support is this corporate family's weak spot: 11 of its 20 tickets are still open, and 20 tickets is eight times the portfolio average of 2.5 per corporate family or standalone company.
 - Tickets are aging badly — 8 of the 11 open ones have been sitting for six months, and the oldest, Brightline asking to add seats to its plan, has been open since June 13, 2025.
 - Two of the stalled tickets are customers trying to give us money: that Brightline add-seats request and Halvorsen Beverages' high-priority enterprise-tier upgrade from May 2026.
 
-Comparative Lens: Active families average 2.5 tickets (674 tickets across the 267 families with any activity). This family has 20, and its oldest open ticket predates every one of its expansion deals.
+Comparative Lens: Active corporate families and standalone companies average 2.5 tickets (674 tickets across the 267 with any activity). This corporate family has 20, and its oldest open ticket predates every one of its expansion deals.
 
 Later, under the Customer Support sub-heading of Supporting Facts and Sources:
 
@@ -123,7 +123,7 @@ The CEO reads business language, never schema. Translate every database term bef
 | In the database | In your writing |
 |---|---|
 | entity, node | company |
-| entity-group, organization graph | family of companies, parent organization, subsidiary |
+| entity-group, organization graph | corporate family (standalone company when it has no subsidiaries), parent organization, subsidiary |
 | account_type = customer | active customer |
 | field codes, enums, underscores | plain words |
 

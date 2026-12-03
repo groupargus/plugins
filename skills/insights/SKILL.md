@@ -1,6 +1,6 @@
 ---
 name: insights
-description: Scans every company in a Family active in the last 12 months with five fixed checks and points at the companies worth a look, each with the records behind it. Use when asked what to look into across customers, which accounts need attention, or whether anything is worth investigating.
+description: Scans every corporate family and standalone company active in the last 12 months with five fixed checks and points at the companies worth a look, each with the records behind it. Use when asked what to look into across customers, which accounts need attention, or whether anything is worth investigating.
 ---
 
 # SUNNNY Insights
@@ -30,7 +30,7 @@ Commands below use Claude's syntax. In ChatGPT, write `/overview` as `@sunnny ov
 2. **Went quiet recently.** `last_activity_date` 3 to 12 months ago, with an opportunity or contract record. Lead: largest won total, 0 for none.
 3. **Failure to launch.** A deal won 30 days to 12 months ago whose close date equals the company's `last_activity_date`. The Fact says the two dates match, not that nothing followed. Lead: largest such deal.
 4. **Buying signal, no opportunity added.** A ticket matching buy-more terms, opened over 60 days ago, with no opportunity created in its Family from its opened date to 60 days after. Lead: longest wait to the Family's next opportunity or to today, one per company.
-5. **Families with potential whitespace.** In a Family of more than one company, a company with a `source` entry, no opportunities, and its own ticket or meeting in 12 months, while a sibling has a won deal. Lead: largest sibling win.
+5. **Corporate families with potential whitespace.** In a corporate family, a company with a `source` entry, no opportunities, and its own ticket or meeting in 12 months, while a sibling has a won deal. Lead: largest sibling win.
 
 Compare stored values case-insensitively. Unresolved: status not meaning solved or closed. Highest priority: the top value that ticket's source stores, ranked urgent, high, normal or medium, low. Won: a stage meaning won, such as `Closed Won`. Open: a stage not starting with "Closed". Buy-more terms, in subject plus description: "add seats", "upgrad", "enterprise tier", "more licenses", "expand", or "additional" then seats, users or licenses. Search "additional" and check what follows yourself. Contract record: a Custom record whose type describes a contract or subscription.
 
@@ -38,11 +38,12 @@ Not run when `list_types` shows no records of a Check's data: opportunities for 
 
 ## Reply
 
-Write nothing until reading stops, then open with only "I ran all 5 checks over the M companies in Families active in the last 12 months on <connector>." (partial: "I read N of the M companies..."), plus step 1's sentence if any, and no other caveat. Then a `---` line, the five Checks, and nothing after. A partial read still reports all five Checks.
+Write nothing until reading stops, then open with only "I ran all 5 checks over the M companies in the corporate families and standalone companies active in the last 12 months on <connector>." (partial: "I read N of the M companies..."), plus step 1's sentence if any, and no other caveat. Then a `---` line, the five Checks, and nothing after. A partial read still reports all five Checks.
 
 Each Insight is a `### <n>. <Check>: <company>` heading, exactly three #, then bold-labeled Fact, Worth asking and Similar companies bullets, then `Explore deeper: /overview <company>`. A Check with no Insight gets `### <n>. <Check>`, no colon, and `- **Not run:** this check needs <data>. It would show <what>. Connect <system> to turn it on.` or `- **Found none:** I looked at <what> and found no <what>.`
 
 - Add ` (<Family>)` after a company, in headings and Similar companies, only when its top-level company has another name.
+- Call a Family with subsidiaries a corporate family and a Family of one a standalone company. Never write Family on its own.
 - Fact: served data only, each record dated and under its own company, status, priority and stage as stored, never open, unresolved or won. A count names the stored statuses it covers. No inference.
 - Worth asking: one or two questions, the only interpretation.
 - Similar companies: up to 5, each with the value it ranked on, such as days waited, then "Ask me for the rest." if more exist.
@@ -54,7 +55,7 @@ Each Insight is a `### <n>. <Check>: <company>` heading, exactly three #, then b
 ```
 ### 4. Buying signal, no opportunity added: Deutsche Bank
 
-- **Fact:** [Deutsche Bank](view_url) asked support to add seats in [#243 Add seats to the Deutsche Bank plan](view_url) on 2025-10-22. No opportunity was logged in its Family until [Deutsche Bank - Seat Expansion](view_url) ($230,000) on 2026-08-02, 284 days later.
+- **Fact:** [Deutsche Bank](view_url) asked support to add seats in [#243 Add seats to the Deutsche Bank plan](view_url) on 2025-10-22. No opportunity was logged in its corporate family until [Deutsche Bank - Seat Expansion](view_url) ($230,000) on 2026-08-02, 284 days later.
 - **Worth asking:** Did anyone on sales see #243 before August? Its description is about renewal pricing.
 - **Similar companies:** [BMW of North America](view_url) (BMW Group), waited 85 days. Ask me for the rest.
 
