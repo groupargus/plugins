@@ -25,8 +25,9 @@ If the user asked how to connect a system, go straight to "Connect the first sys
 
 The goal is a first report on their own data, fast. To start, load only the required files. Everything else can come later. The connector pages in SUNNNY are the source of truth for setup, and the steps below follow them. Give one step at a time and wait for the user to confirm before the next.
 
-1. Ask whether they're an admin in Salesforce, HubSpot, or Zendesk.
+1. Ask whether they're an admin in Salesforce, HubSpot, or Zendesk, and whether their team uses Gong.
 2. Pick one system to start with:
+   - Gong can't come first, since its calls link to Salesforce or HubSpot data. If they want Gong, start with that CRM, then add Gong before the first run so calls show up in the first report.
    - Admin in one: start there. Admin in more than one: let them pick. Salesforce and Zendesk connect by API, which is quickest since there's nothing to export, but offer Salesforce file upload if they prefer it. HubSpot is file upload only.
    - Admin in none: check whether they have the permissions listed for Salesforce or HubSpot in step 3, and start with whichever they do. Zendesk needs an admin, so leave it out.
    - Neither: follow "No admin or export permission" below.
@@ -38,11 +39,13 @@ The goal is a first report on their own data, fast. To start, load only the requ
    | Salesforce by file upload | A Salesforce admin, or the Weekly Data Export permission. Not an admin: ask the admin to turn that permission on in their profile or a permission set, or to run the export for them. |
    | HubSpot | Permission to export. Quick check: open CRM > Contacts. If the Export button in the bottom right works, they're good to go. Greyed out: ask the admin to go to Settings > Users & Teams, click Edit permissions next to their name, and turn on Export under CRM > CRM Tools. |
    | Zendesk | Sign in to Zendesk as an admin. No admin access: ask the admin to do the sign-in step with them. |
+   | Gong | Salesforce or HubSpot connected first, since Gong calls link to that CRM's data. Permission to export calls. Quick check: in Gong, go to Conversations > Search and open the three-dot menu above the call list. If Download call data works, they're good to go. Greyed out: ask the Gong admin to go to Admin Center > Permission Profiles, open their profile, check Calls Data under Data Export, and click Update Profile, or to make them a Business Admin. |
 4. Take them through the steps on that connector's page, which is the `webapp_url` from `get_connector_requirements`. If a button or menu is missing or greyed out, have them ask their admin to do that step.
    - Salesforce by API: on the OAuth API tab, paste the Salesforce URL, install the SUNNNY app from the Production or Sandbox ECA link on the page, then click Connect and Allow. Salesforce enforces the signed-in user's permissions, so they can sign in as themselves, as a Salesforce Integration User, or have the admin do it.
    - Salesforce by file upload: start the export first, since Salesforce emails it when it's ready. Setup > Data > Data Export > Export Now, Unicode (UTF-8), with Account, Contact, and User (Opportunity and Case are optional). Meanwhile, paste the Salesforce URL and the Organization ID from Setup > Company Information.
    - HubSpot: paste the account domain and Account ID from the HubSpot URL. Export Contacts and Companies from the CRM as CSV (Customize > All properties and all associations on record), plus Deals and Tickets if they want them. Export users from Settings > Users & Teams > Actions > Export all users. HubSpot emails a download link for each export.
    - Zendesk: enter the subdomain, then sign in as an admin and click Allow.
+   - Gong: paste the instance ID, the part of the Gong URL before `.app.gong.io`, and pick the CRM Gong is connected to. Then in Conversations > Search, open the three-dot menu above the call list, choose Download call data, make sure the filter says All calls, check every box, and click Send report via email. Gong emails the CSV.
 5. Who finishes the setup:
    - Zendesk: call `connect_connector` once they've confirmed the subdomain. It returns a link where they sign in and approve access.
    - Anything else: you can't create the connector or upload a file through the tools. Say so plainly, and send them to the connector's page to finish there.
@@ -59,4 +62,4 @@ They have two options:
 
 ### After the first report
 
-Suggest adding more: deals and tickets from the CRM, Zendesk if they skipped it, and Gong, which needs the CRM connected first. Each needs another run.
+Suggest adding more: deals and tickets from the CRM, Zendesk if they skipped it, and Gong, which needs Salesforce or HubSpot connected first. For a new system, follow steps 3 to 6 above. Each needs another run.
