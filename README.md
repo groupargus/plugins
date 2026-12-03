@@ -37,7 +37,7 @@ Works in ChatGPT Desktop and on chatgpt.com.
 In Claude, skills start with a slash. In ChatGPT, type @SUNNNY and then the skill or your question, such as @SUNNNY insights.
 
 * sunnny - Check your data connections and see what *SUNNNY* can do.
-* overview - A one-page summary of a company and its subsidiaries. For example: /overview LVMH.
+* overview - A one-page summary of a corporate family or standalone company. For example: /overview LVMH.
 * insights - Five checks across every company active in the last year. Each result shows the data behind it and a question to dig further.
 
 You can also ask questions about your data, such as "What is the most recently closed deal?". If the data isn't in your account, your assistant says so.

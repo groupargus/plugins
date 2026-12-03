@@ -18,7 +18,7 @@ If the user asked how to connect a system, go straight to "Connect the first sys
 
 | Skill | Run it with | What it gives you |
 |---|---|---|
-| Overview | `/overview [company name]` | An executive report on one company and its subsidiaries, covering overview, revenue, engagement, support, and product activity. |
+| Overview | `/overview [company name]` | An executive report on one corporate family or standalone company, covering overview, revenue, engagement, support, and product activity. |
 | Insights | `/insights` | The few active companies worth a look, each with the records behind it. |
 
 ## Connect the first system
