@@ -1,0 +1,21 @@
+name: Claude plugin folder
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  up-to-date:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make claude
+      - name: Fail if claude/ differs from the build
+        run: |
+          if [ -n "$(git status --porcelain -- claude)" ]; then
+            git status --short -- claude
+            git diff -- claude
+            echo "claude/ is out of date. Run 'make claude' and commit the result."
+            exit 1
+          fi
