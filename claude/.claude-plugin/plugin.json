@@ -8,6 +8,7 @@
     "email": "support@sunnny.com"
   },
   "homepage": "https://sunnny.com",
+  "icon": "./assets/logo.png",
   "privacyPolicyUrl": "https://sunnny.com/privacy-policy",
   "license": "UNLICENSED",
   "keywords": ["sunnny", "crm", "customer-success", "mcp"]
