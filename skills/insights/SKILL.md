@@ -14,14 +14,14 @@ Commands below use Claude's syntax. In ChatGPT, write `/overview` as `@sunnny ov
 3. **Connection.** Call `list_types`. If every `record_count` is 0, offer to help connect a system. If it fails, call `list_connectors`: if that fails too, say to reconnect, if it lists no connectors, offer to help connect a system, and otherwise say the data hasn't loaded yet, which happens on the next run. Then stop.
 4. **Today** is the run's date. Every window counts from it.
 5. **Read.** Page `list_organizations` with `has_activity_since` today minus 12 months and `limit` 50. M is page 1's `filtered_count`. A top-level company and its `child_organizations` are one Family. Then page `list_records` with `limit` 200 and `offset` until `has_more` is false, in this order:
-   - Every `opportunity`: name, stage, amount, close date, created date.
+   - Every `opportunity`: name, stage, amount, currency code, close date, created date.
    - Every `ticket`, priority only, to find each source's highest stored priority.
    - Tickets with `organization_ids` set to the companies with an open deal closing within 60 days and Check 5's candidates: subject, status, priority, opened date.
    - `meeting` for Check 5's candidates with no ticket in 12 months: title, start.
    - The contract type's records for Check 2's candidates with no opportunity.
    - Tickets with `search` set to the buy-more terms and `search_fields` subject and description: subject, description, opened date.
 
-   Pass `fields` with each type's stored field names from `list_types`, plus `__organization_id` and `__source`, which every record has but `list_types` doesn't list. `__source` holds `view_url`. Drop records whose company isn't in a Family. Money is `{amount_subunits, currency_code}`, in minor units. Read with no call budget of your own, until you can't go on.
+   Pass `fields` with each type's stored field names from `list_types`, plus `__organization_id` and `__source`, which every record has but `list_types` doesn't list. `__source` holds `view_url`. Drop records whose company isn't in a Family. `Amount` is a number in major units (for example, 85000 is $85,000), paired with `CurrencyCode`. Read with no call budget of your own, until you can't go on.
 6. **Rank** by each Check's lead rule, ties by name from A to Z. First leads, next 5 are similar. Keep the full list for "Ask me for the rest".
 
 ## The Checks
