@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sunnny",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Connect your AI assistant to your SUNNNY CRM, support, and call data, get an executive overview of any customer, and see what's worth looking into across all of them.",
   "author": {
     "name": "SUNNNY team",
